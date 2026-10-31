@@ -18,14 +18,56 @@
 
 </p>
 
-## 🎯 Project Overview
-A specialized web scraping tool built to extract property data from highly secured UK real estate platforms. This project was a deep dive into bypassing modern anti-bot measures and handling dynamic JavaScript rendering using browser automation.
+A proof-of-concept web automation project built to explore data extraction from modern JavaScript-rendered websites using Selenium and browser automation.
 
-## 🛠️ Tech Stack
-* **Language:** Python 3.13.7
-* **Automation:** Selenium WebDriver
-* **Parsing:** BeautifulSoup4 (lxml)
-* **Environment:** Virtual Environments (venv)
+---
+
+## 📑 Table of Contents
+
+### Project Overview
+- [Why This Project Exists](#-why-this-project-exists)
+- [Detailed Tech Stack Logic](#️-detailed-tech-stack-logic)
+
+### Setup & Usage
+- [Prerequisites](#️-prerequisites)
+- [How To Run The Project](#-how-to-run)
+
+### Project Notes
+- [Ethical Note](#️-ethical-note)
+- [Key Learnings](#-key-learnings)
+
+### Community & Future Work
+- [Contributions](#-contributing)
+- [Roadmap Features](#️-roadmap-features)
+
+---
+
+## 🧠 Why This Project Exists
+
+Modern websites increasingly rely on JavaScript-based
+interfaces that cannot be accessed through traditional
+HTML scraping alone.
+
+This project was created as a learning exercise to
+understand browser automation, dynamic content rendering,
+and responsible data extraction techniques using Python.
+
+---
+
+## 🛡️ Ethical Note
+
+This project was developed as a proof of concept and educational exercise.
+
+Only a limited number of pages were accessed, and extensive crawling was intentionally avoided to respect server resources and website terms of service.
+
+The project exists to demonstrate browser automation, dynamic content handling, and responsible web data extraction techniques.
+
+---
+
+## 🛠️ Detailed Tech Stack Logic
+* **Selenium & WebDriver-Manager**: Leveraged for browser automation to handle dynamic DOM updates and JavaScript execution.
+* **BeautifulSoup4 (lxml)**: Utilized for high-speed parsing of rendered HTML strings.
+* **Pydantic Models**: (Planned/Implemented) For strict data typing and validation of scraped property objects.
 
 ---
 
@@ -81,76 +123,54 @@ Before running the scraper, ensure you have the following installed:
 
 ## 🚀 How to Run
 
-1. **Clone the repository**:
+### Clone the repository
 ```bash
-git clone [https://github.com/yourusername/real_estate_web_scraper.git](https://github.com/reory/real_estate_web_scraper.git)
+git clone https://github.com/reory/real_estate_web_scraper.git
 cd real_estate_web_scraper
 ```
 
----
-
-2. **set up virtual environment**
+### Set Up a Virtual Environment
 ```bash
+# Create the virtual environment
 python -m venv venv
-# On Windows:
-.\venv\Scripts\activate
 ```
 
----
-
-2. **Install dependences**
+#### Linux / Debian / Ubuntu
 ```bash
-pip install selenium beautifulsoup4 lxml webdriver-manager
+source venv/bin/activate
 ```
 
----
+#### macOS
+```bash
+source venv/bin/activate
+```
 
-3. **Configuration**:
+### Install dependences
+```bash
+pip install -r requirements.txt
+```
 
-Open crack_uk_property.py and ensure the chrome_options.binary_location points 
+### Configuration
+
+- Open property_scraper.py and ensure the chrome_options.binary_location points 
 to your chrome.exe
 
----
-
-4. **Execute the scraper**:
-python crack_uk_property.py
-
----
-
-## 🛡️Ethical Note
-To ensure compliance with the target's Terms of Service and to prevent IP blacklisting, the project was concluded once the Proof of Concept (PoC) was achieved. Extensive crawling was intentionally avoided to respect server resources.
+### Execute the scraper
+```bash
+python property_scraper.py
+```
 
 ---
 
 ## 📈 Key Learnings
-Difference between static HTML scraping and dynamic DOM interaction.
+- Difference between static HTML scraping and dynamic DOM interaction.
 
-Debugging Selenium TimeoutExceptions.
+- Debugging Selenium TimeoutExceptions.
 
-Managing Python virtual environments and interpreter paths in VS Code
-
----
-
-## 🛠️ Detailed Tech Stack Logic
-* **Selenium & WebDriver-Manager**: Leveraged for browser automation to handle dynamic DOM updates and JavaScript execution.
-* **BeautifulSoup4 (lxml)**: Utilized for high-speed parsing of rendered HTML strings.
-* **Pydantic Models**: (Planned/Implemented) For strict data typing and validation of scraped property objects.
+- Managing Python virtual environments and interpreter paths in VS Code
 
 ---
 
-## 🤝 Contributing
-
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
-
-1. **Fork the Project**
-2. **Create your Feature Branch** (`git checkout -b feature/AmazingFeature`)
-3. **Commit your Changes** (`git commit -m 'Add some AmazingFeature'`)
-4. **Push to the Branch** (`git push origin feature/AmazingFeature`)
-5. **Open a Pull Request**
-
----
 <details>
   <summary>📢 Potential Improvements</summary>
 
@@ -177,6 +197,33 @@ effectively.
 
 ---
 
-* **NOTE**: This project was built for educational purposes to demonstrate advanced web automation techniques. Respect robots.txt and stay ethical!* ✌️
+## 🤝 Contributing
+
+Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+
+If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
+
+1. **Fork the Project**
+2. **Create your Feature Branch** (`git checkout -b feature/AmazingFeature`)
+3. **Commit your Changes** (`git commit -m 'Add some AmazingFeature'`)
+4. **Push to the Branch** (`git push origin feature/AmazingFeature`)
+5. **Open a Pull Request**
+
+---
+
+## 🛣️ Roadmap Features
+
+- [ ] Data Validation with Pydantic:
+Validate property prices, addresses, and listing details before exporting data.
+- [ ] CSV & Excel Export Support:
+Provide additional export formats for downstream analysis and reporting workflows.
+- [ ] Historical Price Tracking:
+Store property listings over time to monitor price changes and local housing market trends.
+- [ ] Property Analytics Dashboard:
+Generate interactive charts and summaries showing average prices, regional distributions, and market activity.
+- [ ] Geographic Property Mapping:
+Visualize extracted properties on interactive maps to explore regional housing patterns and pricing clusters.
+
+---
 
 **Built By Roy Peters** [Click here for contact details 😁](https://www.linkedin.com/in/roy-p-74980b382/)
