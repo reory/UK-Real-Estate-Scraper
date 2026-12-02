@@ -1,0 +1,14 @@
+[project]
+name = "real-estate-web-scraper"
+version = "0.1.0"
+description = "A proof-of-concept web automation project built to explore data extraction from modern JavaScript-rendered websites using Selenium and browser automation."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4==4.15.0",
+    "lxml>=6.2.1",
+    "python-dotenv==1.2.2",
+    "requests==2.34.2",
+    "selenium==4.45.0",
+    "webdriver-manager>=4.1.2",
+]

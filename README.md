@@ -13,9 +13,6 @@
   <img src="https://img.shields.io/badge/Selenium-43B02A?style=for-the-badge&logo=selenium&logoColor=white" />
   <img src="https://img.shields.io/badge/BeautifulSoup-4B8BBE?style=for-the-badge&logo=python&logoColor=white" />
 
-  <!-- Data Validation -->
-  <img src="https://img.shields.io/badge/Pydantic-E92063?style=for-the-badge&logo=pydantic&logoColor=white" />
-
 </p>
 
 A proof-of-concept web automation project built to explore data extraction from modern JavaScript-rendered websites using Selenium and browser automation.
@@ -35,6 +32,8 @@ A proof-of-concept web automation project built to explore data extraction from 
 ### Project Notes
 - [Ethical Note](#️-ethical-note)
 - [Key Learnings](#-key-learnings)
+- [Data Output](#-data-output)
+- [Property Price Summary](#-property-price-summary)
 
 ### Community & Future Work
 - [Contributions](#-contributing)
@@ -65,9 +64,10 @@ The project exists to demonstrate browser automation, dynamic content handling, 
 ---
 
 ## 🛠️ Detailed Tech Stack Logic
+
 * **Selenium & WebDriver-Manager**: Leveraged for browser automation to handle dynamic DOM updates and JavaScript execution.
 * **BeautifulSoup4 (lxml)**: Utilized for high-speed parsing of rendered HTML strings.
-* **Pydantic Models**: (Planned/Implemented) For strict data typing and validation of scraped property objects.
+* **Pydantic Models**: (Planned) For strict data typing and validation of scraped property objects.
 
 ---
 
@@ -89,9 +89,14 @@ Switched to **Selenium** to simulate a real user environment.
 * **Scroll-to-View:** Implemented a JavaScript scroll trigger to bypass "lazy-loading" mechanisms that hide property data until user interaction is detected.
 
 ### Bypassing Interstitials
-Handled complex cookie consent banners that visually obstructed the data layer, using XPath selectors to clear the UI "fog."
+Investigated cookie consent banners and verified that property data could still be extracted from the rendered DOM without requiring manual user interaction.
+
+</details>
+
+---
 
 ## 📊 Data Output
+
 The scraper successfully extracted property titles and pricing into a structured CSV format: Below is one of them.
 
 | Property ID | Location or Title | Price |
@@ -107,7 +112,21 @@ The scraper successfully extracted property titles and pricing into a structured
 | Property 09 | Lanshaw Crescent, Leeds, LS10 3NN | £230,000 |
 | Property 10 | Heath Grove, Pudsey, LS28 8HP | £255,000 |
 
-</details>
+---
+
+## 🏠 Property Price Summary
+
+The scraper also generates a high-level summary of the collected property data:
+
+| Metric | Value |
+|---------|---------:|
+| Properties Collected | 30 |
+| Total Property Value | £6,843,000 |
+| Average Price | £228,100 |
+| Highest Price | £475,000 |
+| Lowest Price | £30,000 |
+
+This summary is displayed in the terminal after each scrape and provides a quick overview of the local property market without requiring manual analysis of the CSV output.
 
 ---
 
@@ -116,8 +135,9 @@ The scraper successfully extracted property titles and pricing into a structured
 Before running the scraper, ensure you have the following installed:
 
 1. **Google Chrome**: This scraper uses the Chrome browser to render JavaScript. [Download Google Chrome here](https://www.google.com/chrome/).
-2. **Python 3.10+**: Developed and tested on Python 3.13.7.
+2. **Python 3.12+**: Developed and tested on Python 3.12
 3. **Chrome Driver**: Automatically managed via `webdriver-manager`, but requires Chrome to be installed in the default system path.
+4. **uv**: Required for dependency and environment management.
 
 ---
 
@@ -132,22 +152,22 @@ cd real_estate_web_scraper
 ### Set Up a Virtual Environment
 ```bash
 # Create the virtual environment
-python -m venv venv
+uv venv .venv
 ```
 
 #### Linux / Debian / Ubuntu
 ```bash
-source venv/bin/activate
+source .venv/bin/activate
 ```
 
 #### macOS
 ```bash
-source venv/bin/activate
+source .venv/bin/activate
 ```
 
 ### Install dependences
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
 
 ### Configuration
@@ -156,18 +176,10 @@ pip install -r requirements.txt
 to your chrome.exe
 
 ### Execute the scraper
+
 ```bash
-python property_scraper.py
+uv run python property_scraper.py
 ```
-
----
-
-## 📈 Key Learnings
-- Difference between static HTML scraping and dynamic DOM interaction.
-
-- Debugging Selenium TimeoutExceptions.
-
-- Managing Python virtual environments and interpreter paths in VS Code
 
 ---
 
@@ -175,7 +187,7 @@ python property_scraper.py
   <summary>📢 Potential Improvements</summary>
 
 Since this project was a Proof of Concept (PoC), there are several areas for growth:
-* **Pagination Logic**: Automating the "Next" button click to crawl multiple pages.
+* **Multi-Page Collection**: Implemented via URL-based pagination to aggregate listings from multiple result pages.
 * **Data Cleaning**: Implementing Pydantic models to cast prices as integers and validate addresses.
 * **Headless Mode**: Optimizing the Selenium configuration to run without a visible browser window.
 * **Proxy Integration**: Adding rotating proxies to further reduce the risk of IP rate-limiting.
@@ -213,14 +225,18 @@ If you have a suggestion that would make this better, please fork the repo and c
 
 ## 🛣️ Roadmap Features
 
+- [x] Multi-Page Collection: Extend the scraper beyond the first results page by iterating through URL-based pagination (?page=2, ?page=3) and aggregating listings into a single CSV report while avoiding duplicates.
+- [x] Property Price Summary:
+Display total, average, minimum, and maximum property prices after each scrape.
+- [ ] Expand AREA_MARKERS to support broader West Yorkshire market analysis including Bradford, Halifax, Castleford, Wakefield, Dewsbury, Batley and surrounding areas.
+- [ ] Property Analytics Dashboard:
+Generate charts and visual summaries from collected property data using Dash.
 - [ ] Data Validation with Pydantic:
 Validate property prices, addresses, and listing details before exporting data.
-- [ ] CSV & Excel Export Support:
-Provide additional export formats for downstream analysis and reporting workflows.
 - [ ] Historical Price Tracking:
 Store property listings over time to monitor price changes and local housing market trends.
-- [ ] Property Analytics Dashboard:
-Generate interactive charts and summaries showing average prices, regional distributions, and market activity.
+- [ ] CSV & Excel Export Support:
+Provide additional export formats for downstream analysis and reporting workflows.
 - [ ] Geographic Property Mapping:
 Visualize extracted properties on interactive maps to explore regional housing patterns and pricing clusters.
 
